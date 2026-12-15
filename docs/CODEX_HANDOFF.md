@@ -2,6 +2,8 @@
 
 Prepared: **29 October 2026 (Asia/Manila)**.
 
+The author has since confirmed their departure from Sprobe Inc. Current portfolio copy treats it as a previous role. The exact end date and an updated résumé are pending.
+
 This records the work completed with John Clement Rubiato before a laptop reformat. It is project context, not a replacement for the user's latest request. Read the current files and Git status before making changes; facts and deployment status may have changed since this snapshot.
 
 ## Start here

@@ -5,13 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f4f1e9" />
     <meta name="author" content="John Clement Rubiato" />
-    <meta name="description" content="John Clement Rubiato is a Software Engineer in the Philippines building full-stack web applications and business process automations. Explore selected work, experience, and projects." />
+    <meta name="description" content="John Clement Rubiato is a Software Engineer in the Philippines with experience in full-stack and backend development, API integrations, business process automation, and production support." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Clement Rubiato — Software Engineer" />
-    <meta property="og:description" content="Web applications, thoughtful automations, and a little curiosity. Explore Clement's work and experience." />
+    <meta property="og:description" content="Explore full-stack applications, API integrations, and automation case studies by Clement Rubiato." />
     <meta property="og:image" content="https://menxio.github.io/clems-portfolio/social-card.png" />
     <meta property="og:url" content="https://menxio.github.io/clems-portfolio/" />
+    <meta property="og:image:alt" content="Clement Rubiato, Software Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Clement Rubiato — Software Engineer" />
+    <meta name="twitter:description" content="Full-stack development, API integrations, and business process automation. Explore selected engineering work." />
+    <meta name="twitter:image" content="https://menxio.github.io/clems-portfolio/social-card.png" />
+    <meta name="twitter:image:alt" content="Clement Rubiato, Software Engineer" />
     <link rel="canonical" href="https://menxio.github.io/clems-portfolio/" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,11 +30,23 @@
           ? saved : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       } catch { document.documentElement.dataset.theme = 'light'; }
     </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"John Clement Rubiato","jobTitle":"Software Engineer","url":"https://menxio.github.io/clems-portfolio/","sameAs":["https://github.com/menxio","https://www.linkedin.com/in/clement-rubiato-b76b36252/"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"John Clement Rubiato","jobTitle":"Software Engineer","description":"Full-stack development, API integrations, and business process automation.","url":"https://menxio.github.io/clems-portfolio/","sameAs":["https://github.com/menxio","https://www.linkedin.com/in/clement-rubiato-b76b36252/"]}</script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript><p>Please enable JavaScript to explore this portfolio. You can also <a href="./resume.pdf">read my résumé</a> or <a href="mailto:jc.rubiato.career@gmail.com">contact me by email</a>.</p></noscript>
+    <noscript>
+      <main class="container section">
+        <h1>Clement Rubiato, Software Engineer</h1>
+        <p>Full-stack business applications, API integrations, business process automation, and production support.</p>
+        <h2>Selected work</h2>
+        <ul>
+          <li><a href="https://dclasolutions.com/">DCLA Loan Solutions</a>, a lending and collections application.</li>
+          <li>RoadSense, web and API development for a client capstone.</li>
+          <li><a href="https://michael-and-marris.vercel.app/">Online Wedding Invitation</a>, with RSVP and coordinator tools.</li>
+        </ul>
+        <p><a href="./resume.pdf">View résumé</a> or <a href="mailto:jc.rubiato.career@gmail.com">contact me by email</a>.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

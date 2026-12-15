@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState, type ToggleEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type ToggleEvent } from 'react';
 import { Icon } from './Icons';
 import { initialQuestions, quickAnswers, type AnswerLink, type QuestionId } from './quickAnswersData';
-import portrait from './assets/clement-portrait.jpg';
+import portrait from './assets/clement-portrait.webp';
 import styles from './QuickAnswers.module.css';
 
 const panelId = 'quick-answers-panel';
 
-export function QuickAnswers() {
+export function QuickAnswers({ onProjectLink }: { onProjectLink: (event: MouseEvent<HTMLAnchorElement>) => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const [conversation, setConversation] = useState<QuestionId[]>([]);
   const [showAllQuestions, setShowAllQuestions] = useState(false);
@@ -51,9 +51,9 @@ export function QuickAnswers() {
     closeButton.current?.focus({ preventScroll: true });
   }
 
-  function followLink(link: AnswerLink) {
-    // Leave fragment navigation to the browser and let visitors read the page.
+  function followLink(event: MouseEvent<HTMLAnchorElement>, link: AnswerLink) {
     if (link.href.startsWith('#')) panel.current?.hidePopover();
+    if (link.href.startsWith('#project/')) onProjectLink(event);
   }
 
   return (
@@ -61,6 +61,7 @@ export function QuickAnswers() {
       <button
         type="button"
         className={styles.launcher}
+        id="quick-answers-launcher"
         popoverTarget={panelId}
         aria-controls={panelId}
         aria-expanded={isOpen}
@@ -110,7 +111,7 @@ export function QuickAnswers() {
                     <span className={styles.sender}>CLEMENT</span>
                     {answer.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     <div className={styles.answerLinks}>
-                      {answer.links.map((link) => <a key={link.href} href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined} onClick={() => followLink(link)}>
+                      {answer.links.map((link) => <a key={link.href} href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined} onClick={(event) => followLink(event, link)}>
                         <Icon name={link.icon} size={15} /><span>{link.label}</span>{link.external && <><Icon name="arrow" size={12} /><span className={styles.srOnly}> (opens in a new tab)</span></>}
                       </a>)}
                     </div>

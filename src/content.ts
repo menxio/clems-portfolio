@@ -7,19 +7,20 @@ export const profile = {
   email: 'jc.rubiato.career@gmail.com',
   github: 'https://github.com/menxio',
   linkedin: 'https://www.linkedin.com/in/clement-rubiato-b76b36252/',
-  introduction: 'I build web applications and automate workflows, turning practical problems into reliable software.',
+  introduction: 'I have over a year of professional software engineering experience building full-stack business applications, integrating APIs, automating workflows, and supporting production systems.',
+  availability: 'Open to software engineering opportunities',
+  resumeNote: 'The PDF still lists Sprobe Inc. as current. The experience section reflects my departure.',
+  learning: 'I’m exploring practical AI integrations and how they can extend the business workflows I’ve worked on.',
 };
 
 export const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
 export type Project = {
   id: 'dcla' | 'roadsense' | 'wedding' | 'tap-n-ride' | 'appointments';
-  number: string;
   title: string;
   context: 'Freelance' | 'College capstone' | 'College project';
   art: 'loans' | 'road' | 'wedding' | 'transit' | 'appointments';
   featured: boolean;
-  layout?: 'wide';
   status?: string;
   contribution?: { summary: string; details: string[] };
   category: string;
@@ -27,7 +28,7 @@ export type Project = {
   description: string;
   stack: string[];
   repository: string;
-  demoUrl?: string;
+  website?: { href: string; label: string };
   image?: { src: string; alt: string };
   references?: { label: string; href: string }[];
   scope: { title: string; description: string }[];
@@ -35,15 +36,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: 'dcla', number: '01', title: 'DCLA Loan Solutions',
+    id: 'dcla', title: 'DCLA Loan Solutions',
     context: 'Freelance', art: 'loans', featured: true,
-    status: 'Live in production',
+    status: 'Production application',
+    website: { href: 'https://dclasolutions.com/', label: 'Visit website' },
     contribution: {
       summary: 'Full-stack contributor to a production lending application.',
       details: ['Implemented manager repayment approvals and center/date collection batches across the NestJS API and React interface.', 'Added role-gated backend endpoints and administrative user-management features.', 'Improved borrower details and invalid-posting checks in the approval screen, with focused unit and component tests.', 'Contributed opt-in loan-policy controls and cashier collections/savings interface improvements.'],
     },
     category: 'Lending operations · Full-stack',
-    summary: 'Connecting borrowers, collections, approvals, and repayment records.',
+    summary: 'A role-based lending system for borrower records, collections, savings, and repayment approvals.',
     description: 'A loan and collections management application with a React/TypeScript interface and a NestJS API backed by PostgreSQL. The system separates payment requests, manager decisions, and posted transaction records across the lending workflow.',
     stack: ['React', 'TypeScript', 'NestJS', 'PostgreSQL', 'TypeORM', 'Material UI'],
     repository: 'https://github.com/GMCEO-21/DCLA-Loan-Solutions',
@@ -60,15 +62,15 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'roadsense', number: '02', title: 'RoadSense',
+    id: 'roadsense', title: 'RoadSense',
     context: 'Freelance', art: 'road', featured: true,
-    status: 'Client capstone',
+    status: 'Capstone prototype',
     contribution: {
       summary: 'Freelance web and API development for another team’s capstone project.',
       details: ['Connected Laravel real-time notification broadcasts to React notification and table updates.', 'Updated account registration and violation-management API handling.', 'My scope focused on the web application and API; the hardware, IoT, and detection models were handled separately.'],
     },
     category: 'Road monitoring · System integration',
-    summary: 'Connecting camera-based detection with a road-monitoring dashboard.',
+    summary: 'A React dashboard and Laravel API for reviewing road events and receiving real-time notifications.',
     description: 'A web dashboard and API for reviewing road-monitoring events produced by a camera-based detection pipeline. React, Laravel, and MongoDB support account management, violation records, and real-time notification updates.',
     stack: ['React', 'Laravel', 'MongoDB', 'REST APIs', 'Material UI'],
     repository: 'https://github.com/menxio/RoadSense-system',
@@ -81,16 +83,20 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'wedding', number: '03', title: 'Online Wedding Invitation',
-    context: 'Freelance', art: 'wedding', featured: true, layout: 'wide',
+    id: 'wedding', title: 'Online Wedding Invitation',
+    context: 'Freelance', art: 'wedding', featured: true,
+    contribution: {
+      summary: 'Developed the invitation and its RSVP workflow.',
+      details: ['Centralized event content and presentation settings in configuration.', 'Implemented the RSVP submission flow with server-side validation and database-backed rate limiting.', 'Built authenticated coordinator tools for reviewing, filtering, and exporting responses.'],
+    },
     status: 'Public website',
     image: { src: weddingPreview, alt: 'The public wedding invitation website showing its hero design and navigation.' },
     category: 'Invitation & RSVP · Full-stack',
-    summary: 'A personal invitation backed by a complete RSVP workflow.',
+    summary: 'A Next.js invitation with a Supabase-backed RSVP flow and an authenticated coordinator dashboard.',
     description: 'A mobile-first wedding invitation built with Next.js and TypeScript. Configurable presentation sections sit alongside a Supabase-backed RSVP flow and an authenticated coordinator dashboard, bringing a personal visual experience and practical event administration into one application.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Zod'],
     repository: 'https://github.com/menxio/online-wedding-invitation',
-    demoUrl: 'https://michael-and-marris.vercel.app/',
+    website: { href: 'https://michael-and-marris.vercel.app/', label: 'View invitation' },
     references: [{ label: 'Architecture notes', href: 'https://github.com/menxio/online-wedding-invitation/blob/main/docs/architecture.md' }],
     scope: [
       { title: 'An invitation with a working backend', description: 'The presentation includes a countdown, story, gallery, venue sections, and optional content. Wedding facts, theme tokens, and section order are configuration-driven instead of embedded throughout the visual components.' },
@@ -100,7 +106,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'tap-n-ride', number: '04', title: 'Tap-N-Ride',
+    id: 'tap-n-ride', title: 'Tap-N-Ride',
     context: 'College capstone', art: 'transit', featured: false,
     category: 'Connected devices · Full-stack',
     summary: 'Connecting a physical journey to a digital fare system.',
@@ -114,7 +120,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'appointments', number: '05', title: 'PAO Online Appointment System',
+    id: 'appointments', title: 'PAO Online Appointment System',
     context: 'College project', art: 'appointments', featured: false,
     category: 'Appointment system · Full-stack',
     summary: 'An online appointment system for the Public Attorney’s Office.',
@@ -131,19 +137,48 @@ export const projects: Project[] = [
 
 export const experience = {
   company: 'Sprobe Inc.', role: 'Software Engineer',
-  dates: 'Jun 2025 — Present', location: 'Cebu, Philippines',
-  summary: 'Working across business applications, API integrations, automation, and the details that keep software running.',
+  dates: 'Started June 2025', location: 'Cebu, Philippines',
+  summary: 'At Sprobe, I developed business applications, connected third-party systems, and supported releases and production troubleshooting.',
   highlights: [
-    { title: 'Building across the stack', description: 'Developed Laravel and React business applications, from memo editing and approval workflows to CSV imports, exports, and responsive interfaces.' },
-    { title: 'Connecting systems', description: 'Integrated Microsoft Graph email with OAuth 2.0, token handling, bounded retries, and PHPUnit coverage. Migrated an Electron/Vue screen-sharing feature to an updated SkyWay API.' },
-    { title: 'Making workflows work', description: 'Built Power Platform leave-request and skill-management solutions with role-based access, multi-stage approvals, notifications, and reminders.' },
-    { title: 'Caring about what ships', description: 'Added PHPUnit and Playwright tests, investigated AWS RDS CPU spikes, and supported staging and production deployments with Docker and SSH.' },
+    { title: 'Full-stack application development', description: 'Developed Laravel and React business features, including memo editing, approval workflows, CSV imports and exports, and responsive interfaces.' },
+    { title: 'API and system integrations', description: 'Integrated Microsoft Graph outbound email and migrated an Electron/Vue screen-sharing feature to an updated SkyWay API.' },
+    { title: 'Business process automation', description: 'Developed a leave request system with Power Platform and built a separate internal skill-management prototype.' },
+    { title: 'Testing and production support', description: 'Added PHPUnit and Playwright tests, supported Docker deployments via SSH, and investigated production database issues.' },
   ],
 };
 
+export const engineeringCaseStudies = [
+  {
+    id: 'graph-email',
+    title: 'Microsoft Graph email integration',
+    context: 'A Laravel application needed outbound email through Microsoft Graph.',
+    approach: 'I integrated Microsoft Graph using OAuth 2.0, handled tokens, and bounded retries so send attempts could finish predictably.',
+    result: 'Implemented the outbound email integration and added PHPUnit coverage.',
+    stack: ['Laravel', 'Microsoft Graph', 'OAuth 2.0', 'PHPUnit'],
+  },
+  {
+    id: 'leave-automation',
+    title: 'Leave request automation',
+    context: 'The leave request workflow needed to route submissions through configurable approval stages.',
+    approach: 'I developed and enhanced the workflow with role-based access, approval routing, and notifications using Power Apps, Power Automate, and SharePoint.',
+    result: 'Completed the leave request system and built a separate internal skill-management prototype.',
+    stack: ['Power Apps', 'Power Automate', 'SharePoint'],
+  },
+  {
+    id: 'deployment-operations',
+    title: 'Deployment and production troubleshooting',
+    context: 'I supported staging and production releases and investigated AWS RDS CPU spikes.',
+    approach: 'I compared CloudWatch metrics, EC2 activity, and Linux/Nginx logs. I used SSH and Docker for deployments, then checked application behavior after release.',
+    result: 'Performed deployments and investigated the production database issue.',
+    stack: ['AWS', 'CloudWatch', 'Linux', 'Nginx', 'Docker', 'SSH'],
+  },
+];
+
 export const skillGroups = [
-  { title: 'Interfaces', skills: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'JavaScript', 'Material UI', 'HTML & CSS'] },
-  { title: 'Applications & data', skills: ['Laravel', 'Node.js', 'NestJS', 'ASP.NET Core', 'REST APIs', 'OAuth 2.0', 'MySQL', 'PostgreSQL'] },
-  { title: 'Automation & integrations', skills: ['Power Apps', 'Power Automate', 'SharePoint', 'Microsoft Graph'] },
-  { title: 'Quality & delivery', skills: ['PHPUnit', 'Playwright', 'Git', 'Docker', 'AWS', 'SSH'] },
+  { title: 'Frontend', skills: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'Material UI'] },
+  { title: 'Backend', skills: ['Laravel', 'PHP', 'Node.js', 'NestJS', 'ASP.NET Core'] },
+  { title: 'Data', skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'TypeORM', 'Supabase'] },
+  { title: 'Delivery & operations', skills: ['AWS', 'Docker', 'Linux', 'Nginx', 'Git', 'SSH'] },
+  { title: 'Testing', skills: ['PHPUnit', 'Playwright', 'Jest', 'Vitest'] },
+  { title: 'Automation & integrations', skills: ['Power Apps', 'Power Automate', 'SharePoint', 'Microsoft Graph', 'REST APIs', 'OAuth 2.0'] },
 ];

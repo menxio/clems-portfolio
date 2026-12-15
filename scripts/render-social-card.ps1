@@ -17,9 +17,9 @@ try {
   $graphics.FillRectangle($background,0,0,1200,630)
   $graphics.FillEllipse($sage,800,-270,650,650)
   $graphics.DrawString('JOHN CLEMENT RUBIATO',$small,$ink,84,88)
-  $graphics.DrawString('A little curiosity.',$heading,$ink,77,193)
-  $graphics.DrawString('A lot of building.',$serif,$ink,77,304)
-  $graphics.DrawString('Software Engineer | Web applications & automation',$caption,$muted,84,510)
+  $graphics.DrawString('Software',$heading,$ink,77,193)
+  $graphics.DrawString('Engineer.',$serif,$ink,77,304)
+  $graphics.DrawString('Full-stack applications, API integrations & automation',$caption,$muted,84,510)
   $bitmap.Save($outputPath,[System.Drawing.Imaging.ImageFormat]::Png)
 } finally {
   $small.Dispose(); $heading.Dispose(); $serif.Dispose(); $caption.Dispose()
