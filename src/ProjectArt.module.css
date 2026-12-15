@@ -1,5 +1,11 @@
 .screenshot { background: #493035; }
 .screenshot > img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.screenshot.dclaScreenshot { background: #f7f6f0; }
+.dclaScreenshot > img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
 .screenshotLabel { position: absolute; right: 14px; bottom: 13px; padding: 5px 8px; background: #211318c9; color: #fff5e8; border-radius: 5px; font-size: 8px; letter-spacing: .03em; }
 .road { background: #263d41; color: #d9e5d1; }
 .roadWindow { position: absolute; left: 10%; top: 70px; width: 80%; background: #edf0e6; color: #2d4645; border-radius: 12px; overflow: hidden; transform: rotate(-4deg); box-shadow: 12px 17px 0 #17323680; transition: transform .35s; }

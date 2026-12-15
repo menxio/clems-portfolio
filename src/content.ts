@@ -1,3 +1,4 @@
+import dclaPreview from './assets/dcla-landing-page.jpg';
 import weddingPreview from './assets/wedding-invitation.jpg';
 
 // Edit portfolio facts here. Keep outcomes and project responsibilities verifiable.
@@ -19,7 +20,7 @@ export type Project = {
   id: 'dcla' | 'roadsense' | 'wedding' | 'tap-n-ride' | 'appointments';
   title: string;
   context: 'Freelance' | 'College capstone' | 'College project';
-  art: 'loans' | 'road' | 'wedding' | 'transit' | 'appointments';
+  art?: 'road' | 'wedding' | 'transit' | 'appointments';
   featured: boolean;
   status?: string;
   contribution?: { summary: string; details: string[] };
@@ -29,7 +30,7 @@ export type Project = {
   stack: string[];
   repository: string;
   website?: { href: string; label: string };
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; width: number; height: number };
   references?: { label: string; href: string }[];
   scope: { title: string; description: string }[];
 };
@@ -37,28 +38,38 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'dcla', title: 'DCLA Loan Solutions',
-    context: 'Freelance', art: 'loans', featured: true,
+    context: 'Freelance', featured: true,
     status: 'Production application',
     website: { href: 'https://dclasolutions.com/', label: 'Visit website' },
+    image: {
+      src: dclaPreview,
+      alt: 'Public DCLA Business Solutions homepage with its lending introduction and contact panel.',
+      width: 1440,
+      height: 900,
+    },
     contribution: {
-      summary: 'Full-stack contributor to a production lending application.',
-      details: ['Implemented manager repayment approvals and center/date collection batches across the NestJS API and React interface.', 'Added role-gated backend endpoints and administrative user-management features.', 'Improved borrower details and invalid-posting checks in the approval screen, with focused unit and component tests.', 'Contributed opt-in loan-policy controls and cashier collections/savings interface improvements.'],
+      summary: 'I built and shipped full-stack workflows for insurance and loan servicing.',
+      details: [
+        'Built the DCLA RISE insurance workflow for staff to submit, approve, and monitor enrollments and renewals, with printable proof of coverage.',
+        'Implemented manager review of collection batches by center and date, and added borrower details and invalid-posting checks to the approval screen.',
+        'Added percentage presets for unpaid penalty waivers, with a preview of the amount to waive and the remaining balance.',
+      ],
     },
     category: 'Lending operations · Full-stack',
-    summary: 'A role-based lending system for borrower records, collections, savings, and repayment approvals.',
-    description: 'A loan and collections management application with a React/TypeScript interface and a NestJS API backed by PostgreSQL. The system separates payment requests, manager decisions, and posted transaction records across the lending workflow.',
+    summary: 'A lending application that staff use to manage collections, repayment approvals, and insurance coverage.',
+    description: 'DCLA staff use this system to manage lending and insurance operations. My work spanned React interfaces, NestJS APIs, and PostgreSQL migrations for the staff who record transactions and the managers who review them.',
     stack: ['React', 'TypeScript', 'NestJS', 'PostgreSQL', 'TypeORM', 'Material UI'],
     repository: 'https://github.com/GMCEO-21/DCLA-Loan-Solutions',
     references: [
-      { label: 'Architecture & collections flow', href: 'https://github.com/GMCEO-21/DCLA-Loan-Solutions/blob/master/ARCHITECTURE.md' },
-      { label: 'Code: collection batches', href: 'https://github.com/GMCEO-21/DCLA-Loan-Solutions/commit/434b09558f6b2a84db2e24e9b1de7f17372c9e2a' },
-      { label: 'Code: approval review & tests', href: 'https://github.com/GMCEO-21/DCLA-Loan-Solutions/commit/b6776779cd73fa3179516d4627591ac13445568c' },
+      { label: 'Insurance enrollment and approval', href: 'https://github.com/GMCEO-21/DCLA-Loan-Solutions/commit/68fa720c6d4a86f71c707086023af63be7458aca' },
+      { label: 'Expiry monitoring and renewal', href: 'https://github.com/GMCEO-21/DCLA-Loan-Solutions/commit/ae71692fe3f680a1bd552b09643f311c0ca142b8' },
+      { label: 'Collection approvals', href: 'https://github.com/GMCEO-21/DCLA-Loan-Solutions/commit/8091e5e2462bc7214cfd18c31531b937c4fc3f7d' },
+      { label: 'Penalty waiver presets', href: 'https://github.com/GMCEO-21/DCLA-Loan-Solutions/commit/025d7700f0a27f3e6b270583bcbc50e0ce4db776' },
     ],
     scope: [
-      { title: 'The workflow', description: 'Member and center management connect to loan setup, daily collections, repayment schedules, savings, and reporting. Separate interfaces support administrators, managers, cashiers, and loan processors.' },
-      { title: 'Approval before posting', description: 'Cashier payment requests enter a pending state. Manager approval applies the repayment to the loan and its schedule; rejected requests do not post to balances. Reversal requests reference the original payment and require their own approval.' },
-      { title: 'Keeping records consistent', description: 'The backend uses PostgreSQL constraints, TypeORM transactions, and row locks around financial updates. Payment events, approval batches, and daily summaries serve distinct purposes rather than sharing one record.' },
-      { title: 'Testing the boundaries', description: 'Jest backend tests and Vitest/Testing Library frontend tests cover application behavior. Database scenarios exercise concurrent savings operations, while approval-screen tests cover borrower details and invalid postings.' },
+      { title: 'Coverage dates and membership IDs', description: 'I preserved existing RISE membership IDs and coverage dates when staff record existing enrollments from Google Sheets. New coverage uses a 180-day term, and approval saves the coverage change and the request decision in one transaction.' },
+      { title: 'Renewal follow-up', description: 'I added an expiry summary, days remaining on each member’s coverage, and a renewal shortcut for eligible staff. Cashiers and loan processors can check coverage, while recorded payment totals are available to managers and administrators.' },
+      { title: 'Testing financial workflows', description: 'I added API and React tests for insurance approvals and coverage dates, repayment review, and penalty waiver previews. The waiver API checks the unpaid balance again at confirmation so a stale preview can be refreshed.' },
     ],
   },
   {
@@ -90,7 +101,7 @@ export const projects: Project[] = [
       details: ['Centralized event content and presentation settings in configuration.', 'Implemented the RSVP submission flow with server-side validation and database-backed rate limiting.', 'Built authenticated coordinator tools for reviewing, filtering, and exporting responses.'],
     },
     status: 'Public website',
-    image: { src: weddingPreview, alt: 'The public wedding invitation website showing its hero design and navigation.' },
+    image: { src: weddingPreview, alt: 'The public wedding invitation website showing its hero design and navigation.', width: 1905, height: 904 },
     category: 'Invitation & RSVP · Full-stack',
     summary: 'A Next.js invitation with a Supabase-backed RSVP flow and an authenticated coordinator dashboard.',
     description: 'A mobile-first wedding invitation built with Next.js and TypeScript. Configurable presentation sections sit alongside a Supabase-backed RSVP flow and an authenticated coordinator dashboard, bringing a personal visual experience and practical event administration into one application.',

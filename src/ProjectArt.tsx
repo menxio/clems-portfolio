@@ -5,9 +5,15 @@ import styles from './ProjectArt.module.css';
 // Prefer real project screenshots; label schematic illustrations explicitly.
 export function ProjectArt({ project }: { project: Project }) {
   if (project.image) return (
-    <div className={`project-art ${styles.screenshot}`}>
-      <img src={project.image.src} alt={project.image.alt} width="1905" height="904" loading="lazy" />
-      <span className={styles.screenshotLabel}>Actual website screenshot</span>
+    <div className={`project-art ${styles.screenshot} ${project.id === 'dcla' ? styles.dclaScreenshot : ''}`}>
+      <img
+        src={project.image.src}
+        alt={project.image.alt}
+        width={project.image.width}
+        height={project.image.height}
+        loading="lazy"
+      />
+      {project.id !== 'dcla' && <span className={styles.screenshotLabel}>Actual website screenshot</span>}
     </div>
   );
   if (project.art === 'transit') return (
@@ -23,20 +29,6 @@ export function ProjectArt({ project }: { project: Project }) {
       </svg>
       <div className="tap-card"><span className="tap-card-chip"><Icon name="code" size={22} /></span><span className="tap-card-name">A smarter<br />way to go.</span><span className="tap-card-footer">TAP. RIDE. ARRIVE.<span className="contactless">)))</span></span></div>
       <span className="map-label origin-label">TAP IN</span><span className="map-label destination-label">TAP OUT</span>
-      <span className="illustration-label">Project illustration</span>
-    </div>
-  );
-  if (project.art === 'loans') return (
-    <div className="project-art lending-art" aria-hidden="true">
-      <div className="art-topline"><span><Icon name="layers" size={17} /> DCLA LOAN SOLUTIONS</span><span>COLLECTIONS & REPAYMENTS</span></div>
-      <div className="ledger-window">
-        <div className="window-toolbar"><span className="window-dots"><i /><i /><i /></span><span>Records with a clear trail.</span></div>
-        <div className="ledger-content"><div className="ledger-heading">From collection<br /><span>to confirmation.</span></div>
-          <div className="ledger-row"><span className="ledger-icon">01</span><span>Record a collection<small>Cashier submission</small></span><Icon name="check" size={18} /></div>
-          <div className="ledger-row"><span className="ledger-icon">02</span><span>Review & approve<small>Manager decision</small></span><Icon name="check" size={18} /></div>
-          <div className="ledger-row"><span className="ledger-icon">03</span><span>Post the repayment<small>Ledger & schedule</small></span><Icon name="check" size={18} /></div>
-        </div>
-      </div>
       <span className="illustration-label">Project illustration</span>
     </div>
   );
